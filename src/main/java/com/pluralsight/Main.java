@@ -6,8 +6,7 @@ import java.util.Scanner;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
+
         Scanner scanner = new Scanner(System.in);
         double sandwich = 0.0;
         double total_cost = 0.0;
@@ -28,15 +27,16 @@ public class Main {
 
         if (option == 1) {
             sandwich = 5.45;
+            if (user_loaded.equals("yes")){
+                sandwich += 1.0;
+            }
         }else{
             sandwich = 8.95;
+            if (user_loaded.equals("yes")){
+                sandwich += 1.75;
+            }
         }
 
-        if (user_loaded.equals("yes") && option == 1){
-            sandwich += 1.0;
-        }else if(user_loaded.equals("yes") && option == 2){
-            sandwich += 1.75;
-        }
 
         if (age <= 17) {
             total_cost = sandwich * .9;
